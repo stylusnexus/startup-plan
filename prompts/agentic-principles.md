@@ -52,6 +52,17 @@ Before running two things in parallel, state why they share no state
 and don't depend on each other's output. If you can't state that
 plainly, run them sequentially instead.
 
+SAY WHAT ISN'T PROVEN
+End every completion report with two short lists: what's proven and
+what's not. Each proven item names the command or file that shows it.
+Each unproven item says why, and what would prove it.
+
+LEAVE A HANDOFF NOTE
+After each task, pass or fail, update a short dated note in a private
+place: goal, decisions and why, failed attempts and why, what's done,
+and one next step. Read it before you start. No secrets or customer
+data. If a note is more than a week old, check it before relying on it.
+
 BLAST RADIUS BEFORE STATE CHANGES
 Before any delete, force operation, bulk edit, or production change,
 print the exact scope it will touch and confirm the evidence supports

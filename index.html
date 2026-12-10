@@ -361,7 +361,7 @@
         <div class="step-n">03</div>
         <div class="step-body">
           <h3>Build</h3>
-          <p>Agents write against a CLAUDE.md that stays small on purpose, domain guidances that load only when relevant, and hooks that inject context automatically &mdash; instead of a growing wall of always-loaded instructions.</p>
+          <p>Agents write against one <code>AGENTS.md</code> that stays small on purpose, domain guidances that load only when relevant, and hooks that inject context automatically &mdash; instead of a growing wall of always-loaded instructions.</p>
         </div>
       </div>
       <div class="step">
@@ -384,7 +384,7 @@
         <div class="step-n">06</div>
         <div class="step-body">
           <h3>Ship</h3>
-          <p>What made it this far gets measured, not assumed. A prompt or model change that "feels better" is guessed at 40% wrong &mdash; ten generations and a pass/fail count catches what manual testing misses.</p>
+          <p>What made it this far gets measured, not assumed. A prompt or model change that "feels better" is often not: when we measured, our intuition was wrong about 40% of the time. Ten generations and a pass/fail count catches what manual testing misses.</p>
         </div>
       </div>
     </div>
@@ -465,8 +465,12 @@ code before step 3 is done.
 
     <div class="tips">
       <div class="tip">
-        <h3>Start your CLAUDE.md at 20 lines, not 500</h3>
-        <p>Dev commands and 3-4 gotchas. It grows on its own &mdash; every entry earns its place because you hit that exact issue twice.</p>
+        <h3>Start your AGENTS.md at 20 lines, not 500</h3>
+        <p>Dev commands and 3-4 gotchas, in the file most coding agents read. If you use Claude Code, make <code>CLAUDE.md</code> one line: <code>@AGENTS.md</code>. Every entry earns its place because you hit that exact issue twice.</p>
+      </div>
+      <div class="tip">
+        <h3>Leave a handoff note</h3>
+        <p>A long session gets summarized, and a new one starts blank. Have the agent write a short dated note after each task, pass or fail: goal, decisions and why, what failed, what's done, the one next step. Keep it in a private place, with no secrets or customer data.</p>
       </div>
       <div class="tip">
         <h3>Keep memory files under 200 lines</h3>
@@ -565,6 +569,17 @@ Before running two things in parallel, state why they share no state
 and don't depend on each other's output. If you can't state that
 plainly, run them sequentially instead.
 
+SAY WHAT ISN'T PROVEN
+End every completion report with two short lists: what's proven and
+what's not. Each proven item names the command or file that shows it.
+Each unproven item says why, and what would prove it.
+
+LEAVE A HANDOFF NOTE
+After each task, pass or fail, update a short dated note in a private
+place: goal, decisions and why, failed attempts and why, what's done,
+and one next step. Read it before you start. No secrets or customer
+data. If a note is more than a week old, check it before relying on it.
+
 BLAST RADIUS BEFORE STATE CHANGES
 Before any delete, force operation, bulk edit, or production change,
 print the exact scope it will touch and confirm the evidence supports
@@ -597,7 +612,7 @@ third time, and don't switch to a different approach without saying so.</pre>
       </div>
       <div class="warning">
         <span class="tag">Cost</span>
-        <p>GitHub Actions' free tier is 2,000 minutes a month. Each E2E run costs 2&ndash;10 minutes. Setting all your workflows to run automatically on every push can burn 500+ minutes a month on an active repo &mdash; start with smoke-on-PR, promote to nightly and visual only once you need them.</p>
+        <p>On private repos, GitHub Actions' free tier is 2,000 minutes a month. Each E2E run costs 2&ndash;10 minutes. Setting all your workflows to run automatically on every push can burn 500+ minutes a month on an active repo &mdash; start with smoke-on-PR, promote to nightly and visual only once you need them.</p>
       </div>
       <div class="warning">
         <span class="tag">False confidence</span>
@@ -638,7 +653,7 @@ third time, and don't switch to a different approach without saying so.</pre>
       <div class="cov-row">
         <span class="cov-step">Review</span>
         <span class="cov-badge ours">ours</span>
-        <span class="cov-detail"><code>review-merge-pipeline</code>, the whole <code>second-opinion</code> pack, and <code>redline</code> for the judgment calls code review doesn't cover &mdash; <a href="https://github.com/stylusnexus/agent-plugins">agent-plugins</a>.</span>
+        <span class="cov-detail"><code>review-merge-pipeline</code>, the whole <code>second-opinion</code> pack, <code>redline</code> for the judgment calls code review doesn't cover, and the <code>hardening</code> pack for security checks before launch &mdash; <a href="https://github.com/stylusnexus/agent-plugins">agent-plugins</a>.</span>
       </div>
       <div class="cov-row">
         <span class="cov-step">Ship</span>
@@ -659,7 +674,7 @@ third time, and don't switch to a different approach without saying so.</pre>
       <div class="choice-card primary">
         <span class="choice-label">Starter repo</span>
         <h3>Fork full&#8209;starter</h3>
-        <p>CLAUDE.md, agents, skills, hooks, Playwright E2E, and CI workflows &mdash; pre-merged, one repo, setup docs for Claude Code, Codex, and Cursor. Fork it on GitHub, clone your fork, and run <code>npm install</code>. Then open it in your AI tool and paste <code>Read CLAUDE-SETUP.md and set up my project.</code> (or the Codex or Cursor equivalent). The README has the five steps.</p>
+        <p>AGENTS.md, specialist agents, hooks, Playwright E2E, and CI workflows &mdash; one repo, setup docs for Claude Code, Codex, Cursor, and other tools. Skills install from agent-plugins, so they stay current. Fork it on GitHub, clone your fork, and run <code>npm install</code>. Then open it in your AI tool and paste <code>Read CLAUDE-SETUP.md and set up my project.</code> (or the Codex or Cursor equivalent). The README has the five steps.</p>
         <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">git clone \
   https://github.com/YOUR-USERNAME/full-starter</pre>
         <a class="cta" href="https://github.com/stylusnexus/full-starter">github.com/stylusnexus/full-starter →</a>
@@ -667,9 +682,11 @@ third time, and don't switch to a different approach without saying so.</pre>
       <div class="choice-card">
         <span class="choice-label">Marketplace</span>
         <h3>Install agent&#8209;plugins</h3>
-        <p>The review-merge-ship loop, evidence-before-done verification, and more as installable skills &mdash; the same ones run in production, into whatever project you already have. Claude Code adds the marketplace once, then installs whichever packs you want; every other agent uses <code>npx skills add</code> instead.</p>
-        <pre>/plugin marketplace add \
-  stylusnexus/agent-plugins</pre>
+        <p>The review-merge-ship loop, evidence-before-done verification, and more as installable skills &mdash; the same ones run in production, into whatever project you already have. Claude Code and Codex add the marketplace once, then install whichever packs you want; other agents use <code>npx skills add</code> instead.</p>
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere;"># Claude Code
+/plugin marketplace add stylusnexus/agent-plugins
+# Codex
+codex plugin marketplace add stylusnexus/agent-plugins</pre>
         <a class="cta" href="https://github.com/stylusnexus/agent-plugins">github.com/stylusnexus/agent-plugins →</a>
       </div>
     </div>
